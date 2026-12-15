@@ -1,0 +1,45 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 准备站点文件
+        run: |
+          mkdir -p _site
+          cp index.html sw.js manifest.webmanifest _site/
+          if [ -f icons/icon-192.png.b64 ]; then
+            base64 -d icons/icon-192.png.b64 > _site/icon-192.png
+            base64 -d icons/icon-512.png.b64 > _site/icon-512.png
+          fi
+          ls -l _site
+
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - uses: actions/deploy-pages@v4
+        id: deployment
