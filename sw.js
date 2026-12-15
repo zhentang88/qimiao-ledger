@@ -2,7 +2,7 @@
  * 版本：改这里 = 发布新版本（与 index.html 的 APP_VERSION 保持一致）
  * 策略：页面走"网络优先+超时回退"，静态资源走"缓存优先后台更新"，离线可开
  */
-const SW_VERSION = '1.1.0';
+const SW_VERSION = '1.1.1';
 const CACHE = 'qimiao-' + SW_VERSION;
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 

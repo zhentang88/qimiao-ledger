@@ -150,6 +150,14 @@ button{cursor:pointer}
 .bar-track{flex:1;height:8px;border-radius:99px;background:var(--primary-soft);overflow:hidden}
 .bar-track i{display:block;height:100%;border-radius:99px}
 .bar-val{width:72px;text-align:right;font-size:11px;font-weight:800}
+/* 明细页「分类占比」行（cat- 系列，与报表页 bar- 系列对应） */
+.cat-row{display:flex;align-items:center;gap:8px;padding:7px 0}
+.cat-name{width:74px;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat-bar{flex:1;height:8px;border-radius:99px;background:var(--primary-soft);overflow:hidden}
+.cat-bar i{display:block;height:100%;border-radius:99px}
+.cat-val{width:74px;text-align:right;font-size:11px;font-weight:800}
+.cat-row .pct{width:34px;text-align:right;font-size:11px;font-weight:700;color:var(--muted)}
+.muted{color:var(--muted)}
 
 /* 明细筛选 */
 .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -1080,6 +1088,8 @@ document.querySelectorAll('.modal-mask').forEach(m=>m.addEventListener('click',e
 /* ---------- 图片 ---------- */
 async function addFiles(files){
   if(memMode){toast('兼容模式下不保存票据图片（本地存储仅约 5MB），记账功能不受影响');return;}
+  /* 关键：先把 FileList 拷贝成普通数组，否则 input.value='' 会清空实时集合，导致多选只入库第一张 */
+  files=[...files];
   let saved=0;
   for(const f of files){
     if(!f.type.startsWith('image/')){toast('已跳过非图片文件：'+f.name);continue;}
@@ -2323,7 +2333,7 @@ $('lockInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('btnUnlock').
 })();
 
 /* ---------- 安装（PWA）与在线更新 ---------- */
-const APP_VERSION='1.1.0';            // 发布新版本时与 sw.js 的 SW_VERSION 一起改
+const APP_VERSION='1.1.1';            // 发布新版本时与 sw.js 的 SW_VERSION 一起改
 const APP_BUILD='2026-12-16';
 let swReg=null,updateShown=false,reloading=false,installEvt=null;
 
