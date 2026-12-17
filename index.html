@@ -69,6 +69,7 @@ button{cursor:pointer}
 .appbar{position:sticky;top:0;z-index:20;background:var(--card);padding:calc(10px + var(--safe-t)) 16px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:-.3px}
 .logo{width:34px;height:34px;border-radius:11px;background:#26251F;display:grid;place-items:center;color:#F5C542;font-size:20px;font-weight:900;box-shadow:0 4px 12px rgba(38,37,31,.18)}
+.logo-img{width:34px;height:34px;border-radius:11px;object-fit:cover;box-shadow:0 3px 10px rgba(38,37,31,.14);flex:none}
 .brand small{display:block;font-size:10px;font-weight:600;color:var(--muted);letter-spacing:0}
 .appbar .spacer{flex:1}
 .ledger-pick{max-width:132px;border:1px solid var(--line);background:var(--primary-soft);color:var(--text);border-radius:999px;padding:7px 10px;font-size:12px;font-weight:700;outline:none}
@@ -110,6 +111,35 @@ button{cursor:pointer}
 .quick .qi{width:38px;height:38px;margin:0 auto 5px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:var(--primary-soft)}
 .quick span{font-size:12px;font-weight:700;color:var(--text)}
 
+/* ---------- 图标系统：内置 SVG，三套描边风格可在「我的 → 外观」切换 ---------- */
+.ic{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:none;color:currentColor}
+.ic svg{width:100%;height:100%;display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+body[data-icons="thin"] .ic svg{stroke-width:1.7}
+body[data-icons="soft"] .ic svg{stroke-width:1.6;fill:currentColor;fill-opacity:.13}
+body[data-icons="bold"] .ic svg{stroke-width:2.5}
+.ti{display:grid;place-items:center;height:24px}
+.ti .ic{width:23px;height:23px}
+.qi .ic{width:21px;height:21px;color:var(--primary-deep)}
+.mi .ic{width:19px;height:19px;color:var(--primary-deep)}
+.card-head h2 .ic{width:17px;height:17px;color:var(--primary-deep)}
+.icon-btn .ic{width:21px;height:21px}
+/* 分类首字图标（替代 emoji，主流记账 App 常见做法） */
+.cat-char{display:block;font-weight:800;font-size:13px;line-height:1}
+/* 记账表单：主字段精简，次要字段收进「更多」 */
+.form-main{display:grid;gap:10px}
+.form-more{display:none;gap:10px;margin-top:2px}
+.form-more.open{display:grid}
+.more-toggle{display:inline-flex;align-items:center;gap:5px;border:none;background:none;color:var(--muted);font-size:12px;font-weight:700;padding:6px 2px}
+.more-toggle .ic{width:15px;height:15px;transition:transform .18s}
+.more-toggle.open .ic{transform:rotate(180deg)}
+.amount-big{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:14px;padding:6px 12px;background:var(--card)}
+.amount-big .cur{font-size:20px;font-weight:800;color:var(--muted)}
+.amount-big input{border:none!important;padding:0!important;font-size:26px;font-weight:800;letter-spacing:-.6px;background:transparent;outline:none;width:100%}
+.icon-style{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.style-pick{border:1.5px solid var(--line);background:var(--card);border-radius:13px;padding:10px 6px;display:grid;gap:6px;justify-items:center;font-size:11px;font-weight:700;color:var(--muted)}
+.style-pick.on{border-color:var(--primary);color:var(--text);background:var(--primary-soft)}
+.style-pick .ic{width:20px;height:20px;color:var(--primary-deep)}
+
 /* 资产 */
 .asset-list{display:grid;gap:9px}
 .asset-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
@@ -147,6 +177,7 @@ button{cursor:pointer}
 /* 分类占比 */
 .bar-row{display:flex;align-items:center;gap:8px;padding:7px 0}
 .bar-name{width:66px;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cdot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
 .bar-track{flex:1;height:8px;border-radius:99px;background:var(--primary-soft);overflow:hidden}
 .bar-track i{display:block;height:100%;border-radius:99px}
 .bar-val{width:72px;text-align:right;font-size:11px;font-weight:800}
@@ -307,10 +338,10 @@ body.upd .app{padding-top:calc(46px + var(--safe-t))}
 <div class="app">
 
 <div class="appbar">
-  <div class="brand"><div class="logo">一</div><div>一笔记<small>收支 · 票据 · 报销</small></div></div>
+  <div class="brand"><img class="logo-img" src="icon-192.png" alt="一笔记"><div>一笔记<small>收支 · 票据 · 报销</small></div></div>
   <div class="spacer"></div>
   <select id="activeLedger" class="ledger-pick" title="切换账本"></select>
-  <button class="icon-btn" id="btnStats" title="统计报表">📊</button>
+  <button class="icon-btn" id="btnStats" title="统计报表"><i class="ic" data-ic="chart"></i></button>
 </div>
 
 <!-- ============ 首页 ============ -->
@@ -334,26 +365,21 @@ body.upd .app{padding-top:calc(46px + var(--safe-t))}
   </div>
 
   <div class="quick-grid">
-    <button class="quick" id="qAdd"><div class="qi">✏️</div><span>记一笔</span></button>
-    <button class="quick" id="qCalendar"><div class="qi">📅</div><span>日历</span></button>
-    <button class="quick" id="qReport"><div class="qi">📈</div><span>报表</span></button>
-    <button class="quick" id="qExport"><div class="qi">🧾</div><span>报销</span></button>
+    <button class="quick" id="qAdd"><div class="qi"><i class="ic" data-ic="pen"></i></div><span>记一笔</span></button>
+    <button class="quick" id="qCalendar"><div class="qi"><i class="ic" data-ic="calendar"></i></div><span>日历</span></button>
+    <button class="quick" id="qReport"><div class="qi"><i class="ic" data-ic="chart"></i></div><span>报表</span></button>
+    <button class="quick" id="qBudget"><div class="qi"><i class="ic" data-ic="target"></i></div><span>预算</span></button>
   </div>
 
   <div id="homeReminder" class="card" style="display:none;border-color:#FFE3A8;background:#FFF8E6;font-size:12px;line-height:1.8"></div>
 
-  <div class="card" id="assetCard">
-    <div class="card-head"><h2>💰 <span id="homeAssetTotal">¥0.00</span></h2><button class="more" id="toAssets">管理 ›</button></div>
-    <div class="asset-list" id="homeAssets"></div>
-  </div>
-
   <div class="card">
-    <div class="card-head"><h2>🕒 最近记录</h2><button class="more" id="toList">全部 ›</button></div>
+    <div class="card-head"><h2><i class="ic" data-ic="clock"></i> 最近记录</h2><button class="more" id="toList">全部 ›</button></div>
     <div id="homeRecent"></div>
   </div>
 
   <div class="card">
-    <div class="card-head"><h2>🥧 支出分布</h2><button class="more" id="toPie">详情 ›</button></div>
+    <div class="card-head"><h2><i class="ic" data-ic="pie"></i> 支出分布</h2><button class="more" id="toPie">详情 ›</button></div>
     <div id="homeCatStats"></div>
   </div>
   <p class="tip" style="text-align:center;padding:14px 0 4px">数据仅保存在本机浏览器 · 记得定期备份</p>
@@ -362,19 +388,19 @@ body.upd .app{padding-top:calc(46px + var(--safe-t))}
 <!-- ============ 明细 ============ -->
 <section class="page" id="pageList">
   <div class="card filter-card" id="filterCard" style="margin-top:0">
-    <div class="card-head"><h2>🔍 筛选</h2><span style="display:flex;align-items:center;gap:10px"><button class="more" id="btnReset">重置</button><button class="more ftoggle" id="btnFilterToggle">展开 ▾</button></span></div>
+    <div class="card-head"><h2><i class="ic" data-ic="filter"></i> 筛选</h2><span style="display:flex;align-items:center;gap:10px"><button class="more" id="btnReset">重置</button><button class="more ftoggle" id="btnFilterToggle">展开 ▾</button></span></div>
     <div class="filters">
       <input type="month" id="fMonth" title="月份">
       <select id="fType"><option value="all">全部类型</option><option value="expense">支出</option><option value="income">收入</option><option value="transfer">转账</option><option value="refund">退款</option></select>
       <select id="fCat"><option value="all">全部分类</option></select>
-      <select id="fTag"><option value="all">全部标签</option></select>
-      <select id="fStore" class="wide"><option value="all">全部门店</option></select>
+      <select id="fTag" hidden></select>
+      <select id="fStore" class="wide" hidden></select>
       <select id="fAccount" class="wide"><option value="all">全部账户</option></select>
-      <input type="search" id="fSearch" placeholder="搜索商户 / 备注 / 供应商" class="wide">
+      <input type="search" id="fSearch" placeholder="搜索商户 / 备注" class="wide">
     </div>
   </div>
   <div id="calendarCard" class="card" style="display:none">
-    <div class="card-head"><h2>📅 <span id="calTitle">日历视图</span></h2><button class="more" id="calClose">收起 ✕</button></div>
+    <div class="card-head"><h2><i class="ic" data-ic="calendar"></i> <span id="calTitle">日历视图</span></h2><button class="more" id="calClose">收起 ✕</button></div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
       <button class="btn sm" id="calPrev">‹ 上月</button><b id="calMonth">—</b><button class="btn sm" id="calNext">下月 ›</button>
     </div>
@@ -383,13 +409,13 @@ body.upd .app{padding-top:calc(46px + var(--safe-t))}
   </div>
   <div id="dayFilterChip" style="display:none;margin-top:10px"><button class="btn sm" id="btnClearDay"><span id="dayFilterText"></span> ✕ 清除</button></div>
   <div class="card" style="margin-top:12px">
-    <div class="card-head"><h2>📋 收支明细</h2><span class="tip" id="sumCountTop">共 0 条</span></div>
+    <div class="card-head"><h2><i class="ic" data-ic="list"></i> 收支明细</h2><span class="tip" id="sumCountTop">共 0 条</span></div>
     <div class="ledger-list" id="tbody"></div>
-    <div class="pager"><span id="pagerInfo">共 0 条</span><span style="display:flex;gap:6px"><button class="btn sm ghost" id="btnMoreList" style="display:none">加载更多 ↓</button><button class="btn sm ghost" id="btnCalToggle">📅 日历</button></span></div>
+    <div class="pager"><span id="pagerInfo">共 0 条</span><span style="display:flex;gap:6px"><button class="btn sm ghost" id="btnMoreList" style="display:none">加载更多 ↓</button><button class="btn sm ghost" id="btnCalToggle"><i class="ic" data-ic="calendar"></i> 日历</button></span></div>
   </div>
   <div id="reminderBar" class="card" style="display:none;border-color:#FFE3A8;background:#FFF8E6"></div>
   <div class="card">
-    <div class="card-head"><h2>📊 分类占比</h2></div>
+    <div class="card-head"><h2><i class="ic" data-ic="pie"></i> 分类占比</h2></div>
     <div id="catStats"></div>
   </div>
   <p class="tip" style="text-align:center;padding:10px">提示：长按记账输入框可粘贴票据截图</p>
@@ -401,18 +427,18 @@ body.upd .app{padding-top:calc(46px + var(--safe-t))}
     <button data-range="day">今日</button><button data-range="week">本周</button><button data-range="month" class="on">本月</button><button data-range="year">今年</button>
   </div>
   <div class="card filter-card" id="stFilterCard" style="margin-top:12px">
-    <div class="card-head" style="margin-bottom:0"><h2>🔍 条件</h2><button class="more ftoggle" id="btnStFilterToggle">展开 ▾</button></div>
+    <div class="card-head" style="margin-bottom:0"><h2><i class="ic" data-ic="filter"></i> 条件</h2><button class="more ftoggle" id="btnStFilterToggle">展开 ▾</button></div>
     <div class="filters" style="margin-top:10px">
       <input type="date" id="stStart"><input type="date" id="stEnd">
-      <select id="stStore"><option value="all">全部门店</option></select>
+      <select id="stStore" hidden></select>
       <select id="stCat"><option value="all">全部分类</option></select>
       <select id="stAccount"><option value="all">全部账户</option></select>
-      <input type="text" id="stQ" placeholder="商户 / 供应商关键词" class="wide">
+      <input type="text" id="stQ" placeholder="商户关键词" class="wide">
     </div>
   </div>
   <div class="metrics" id="stMetrics"></div>
-  <div class="chart-box"><div class="chart-title">🥧 支出分类占比</div><div id="stPie"></div></div>
-  <div class="chart-box"><div class="chart-title">📊 每日收支对比</div><div id="stBars"></div></div>
+  <div class="chart-box"><div class="chart-title"><i class="ic" data-ic="pie"></i> 支出分类占比</div><div id="stPie"></div></div>
+  <div class="chart-box"><div class="chart-title"><i class="ic" data-ic="chart"></i> 每日收支对比</div><div id="stBars"></div></div>
   <div class="card" id="stBiz" style="display:none"></div>
   <div class="row-actions">
     <button class="btn sm" id="btnStatsCSV">导出 CSV</button>
@@ -424,11 +450,11 @@ body.upd .app{padding-top:calc(46px + var(--safe-t))}
 <!-- ============ 我的 ============ -->
 <section class="page" id="pageMine">
   <div class="card" style="margin-top:0;display:flex;align-items:center;gap:12px">
-    <div class="logo" style="width:46px;height:46px;font-size:24px">🐱</div>
-    <div><b style="font-size:15px">一笔记</b><div class="tip">收支 · 票据 · 报销 · 对账</div></div>
+    <img src="icon-192.png" alt="一笔记" style="width:46px;height:46px;border-radius:14px;flex:none">
+    <div><b style="font-size:15px">一笔记</b><div class="tip">收支 · 票据 · 报销</div></div>
   </div>
   <div class="card" id="installCard">
-    <div class="card-head"><h2>📲 安装与更新</h2></div>
+    <div class="card-head"><h2><i class="ic" data-ic="download"></i> 安装与更新</h2></div>
     <div class="tip" id="pwaState" style="line-height:1.85">正在检测运行环境…</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:11px">
       <button class="btn sm" id="btnInstall" style="display:none">安装到桌面</button>
@@ -437,23 +463,27 @@ body.upd .app{padding-top:calc(46px + var(--safe-t))}
     <div class="tip" id="appVer" style="margin-top:9px"></div>
   </div>
   <div class="card">
-    <div class="card-head"><h2>🎨 主题外观</h2></div>
+    <div class="card-head"><h2><i class="ic" data-ic="target"></i> 外观</h2></div>
     <div class="theme-row" id="themeRow">
       <button class="theme-dot on" data-t="warm">暖</button>
       <button class="theme-dot" data-t="mint">绿</button>
       <button class="theme-dot" data-t="sky">蓝</button>
       <button class="theme-dot" data-t="dark">夜</button>
     </div>
+    <div class="hint" style="margin:14px 0 8px">功能图标风格</div>
+    <div class="icon-style" id="iconStyleRow">
+      <button class="style-pick" data-is="thin"><i class="ic" data-ic="wallet"></i>线条</button>
+      <button class="style-pick on" data-is="soft"><i class="ic" data-ic="wallet"></i>柔和</button>
+      <button class="style-pick" data-is="bold"><i class="ic" data-ic="wallet"></i>加粗</button>
+    </div>
   </div>
   <div class="menu">
-    <button class="menu-item" id="btnBudget"><div class="mi">🎯</div><div><b>预算管理</b><small>月度总预算与分类预算</small></div><span class="arrow">›</span></button>
-    <button class="menu-item" id="btnAssets"><div class="mi">💳</div><div><b>资产账户</b><small>多账户余额汇总与管理</small></div><span class="arrow">›</span></button>
-    <button class="menu-item" id="btnManage"><div class="mi">🗂️</div><div><b>分类 / 标签 / 模板 / 账本</b><small>周期记账、成员权限、设置</small></div><span class="arrow">›</span></button>
-    <button class="menu-item" id="btnImport"><div class="mi">📥</div><div><b>流水导入 · 自动记账</b><small>CSV / 截图 OCR 批量导入</small></div><span class="arrow">›</span></button>
-    <button class="menu-item" id="btnRecon"><div class="mi">🔍</div><div><b>对账中心</b><small>流水与手工记录核对，差异标记</small></div><span class="arrow">›</span></button>
-    <button class="menu-item" id="btnDebt"><div class="mi">🤝</div><div><b>借贷台账</b><small>借入借出、约定还款日与逾期提醒</small></div><span class="arrow">›</span></button>
-    <button class="menu-item" id="btnExport"><div class="mi">🧾</div><div><b>导出报销</b><small>报销单 Excel + 票据 ZIP</small></div><span class="arrow">›</span></button>
-    <button class="menu-item" id="btnMore"><div class="mi">⚙️</div><div><b>备份与设置</b><small>加密备份、恢复、清空、添加到桌面</small></div><span class="arrow">›</span></button>
+    <button class="menu-item" id="btnAssets"><div class="mi"><i class="ic" data-ic="wallet"></i></div><div><b>资产账户</b><small>多账户余额、信用卡与还款日</small></div><span class="arrow">›</span></button>
+    <button class="menu-item" id="btnDebt"><div class="mi"><i class="ic" data-ic="transfer"></i></div><div><b>借贷台账</b><small>借入借出、约定还款与逾期提醒</small></div><span class="arrow">›</span></button>
+    <button class="menu-item" id="btnImport"><div class="mi"><i class="ic" data-ic="download"></i></div><div><b>账单导入</b><small>微信 / 支付宝 / 银行流水</small></div><span class="arrow">›</span></button>
+    <button class="menu-item" id="btnExport"><div class="mi"><i class="ic" data-ic="receipt"></i></div><div><b>导出报销</b><small>报销单 Excel + 票据包 ZIP</small></div><span class="arrow">›</span></button>
+    <button class="menu-item" id="btnManage"><div class="mi"><i class="ic" data-ic="settings"></i></div><div><b>分类 · 账户 · 账本</b><small>分类管理、导入规则、账本与设置</small></div><span class="arrow">›</span></button>
+    <button class="menu-item" id="btnMore"><div class="mi"><i class="ic" data-ic="book"></i></div><div><b>备份与设置</b><small>备份、恢复、清空、报销标题</small></div><span class="arrow">›</span></button>
   </div>
   <div class="card" id="pwaNotice" style="display:none;border-color:#FFE3A8;background:#FFF8E6;line-height:1.8">
     <b>ℹ️ 当前是本地文件模式</b>
@@ -464,11 +494,11 @@ body.upd .app{padding-top:calc(46px + var(--safe-t))}
 
 <!-- 底部导航 -->
 <nav class="tabbar">
-  <button data-page="home" class="on"><span class="ti">🏠</span>首页</button>
-  <button data-page="list"><span class="ti">📋</span>明细</button>
-  <button class="add-btn" id="btnAdd" title="记一笔">＋</button>
-  <button data-page="report"><span class="ti">📈</span>报表</button>
-  <button data-page="mine"><span class="ti">👤</span>我的</button>
+  <button data-page="home" class="on"><span class="ti"><i class="ic" data-ic="home"></i></span>首页</button>
+  <button data-page="list"><span class="ti"><i class="ic" data-ic="list"></i></span>明细</button>
+  <button class="add-btn" id="btnAdd" title="记一笔"><i class="ic" data-ic="plus" style="width:26px;height:26px"></i></button>
+  <button data-page="report"><span class="ti"><i class="ic" data-ic="chart"></i></span>报表</button>
+  <button data-page="mine"><span class="ti"><i class="ic" data-ic="user"></i></span>我的</button>
 </nav>
 
 <!-- 新版本提示条 -->
@@ -489,40 +519,39 @@ body.upd .app{padding-top:calc(46px + var(--safe-t))}
     <div class="modal-head"><h3 id="recordTitle">新增记账</h3><button class="btn ghost sm" data-close>✕</button></div>
     <div class="modal-body">
       <input type="hidden" id="rId">
-      <div class="template-bar" id="templateBar"></div>
-      <div class="grid3">
-        <div class="field"><label>类型 *</label><select id="rType"><option value="expense">支出</option><option value="income">收入</option><option value="transfer">转账</option><option value="refund">退款</option></select></div>
-        <div class="field"><label>日期 *</label><input type="date" id="rDate"></div>
-        <div class="field"><label>金额 *</label>
-          <div style="display:flex;gap:6px;align-items:center">
-            <input type="number" id="rAmount" min="0" step="0.01" placeholder="0.00" style="min-width:0">
-            <select id="rCurrency" style="width:104px;flex:none"></select>
+      <div class="form-main">
+        <div class="grid2">
+          <div class="field"><label>类型</label><select id="rType"><option value="expense">支出</option><option value="income">收入</option><option value="transfer">转账</option><option value="refund">退款</option></select></div>
+          <div class="field"><label>日期</label><input type="date" id="rDate"></div>
+        </div>
+        <div>
+          <div class="amount-big">
+            <span class="cur" id="curSym">¥</span>
+            <input type="number" id="rAmount" inputmode="decimal" min="0" step="0.01" placeholder="0.00">
+            <select id="rCurrency" style="width:76px;flex:none;border:none;background:transparent;text-align:right"></select>
           </div>
-          <div class="hint" id="rateHint" style="margin-top:4px"></div>
+          <div class="hint" id="rateHint" style="margin-top:5px"></div>
         </div>
-      </div>
-      <div class="grid3">
-        <div class="field"><label id="lblCat">支出分类 *</label><select id="rCat"></select></div>
-        <div class="field"><label>二级分类</label><select id="rSubCat"><option value="">（无）</option></select></div>
-        <div class="field"><label>支付账户</label><select id="rAccount"></select></div>
-      </div>
-      <div class="grid2">
-        <div class="field" id="wrapToAccount" style="display:none"><label>转入账户</label><select id="rToAccount"></select></div>
-        <div class="field"><label>商户 / 事由</label><input type="text" id="rMerchant" placeholder="如：某某餐厅、高铁票"></div>
-      </div>
-      <div class="field"><label>标签（点击选择）</label><div id="tagPicker" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
-      <div class="field" id="bizFields" style="display:none"><label>生意维度（在「管理 → 设置」开启）</label><div class="grid3"><input type="text" id="rStore" placeholder="门店"><input type="text" id="rProject" placeholder="项目"><input type="text" id="rSupplier" placeholder="供应商"></div></div>
-      <div class="field"><label>备注</label><textarea id="rNote" rows="2" placeholder="选填，可用语音记账自动填入"></textarea></div>
-      <div class="field" style="margin-bottom:0">
-        <label>凭证附件（可多张，保留原图；拖拽或粘贴）</label>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-          <button class="btn sm" type="button" id="btnVoice">🎤 语音记账</button>
-          <button class="btn sm" type="button" id="btnOcr">🔍 OCR 识别票据</button>
-          <button class="btn sm" type="button" id="btnTplSave">存为模板</button>
+        <div class="field"><label id="lblCat">分类</label><select id="rCat"></select></div>
+        <div class="field"><label>备注</label><input type="text" id="rNote" placeholder="选填，如 午餐 / 打车"></div>
+        <div class="field" style="margin-bottom:0">
+          <label>凭证图片</label>
+          <div class="drop" id="dropZone">点此选图 · 粘贴 · 拖入　<b>添加图片</b><input type="file" id="rFiles" accept="image/*" multiple hidden></div>
+          <div class="ocr-box" id="ocrBox"></div>
+          <div class="img-grid" id="imgGrid"></div>
         </div>
-        <div class="drop" id="dropZone">点击选择图片，或将图片拖到此处 / 直接粘贴　<b>添加图片</b><input type="file" id="rFiles" accept="image/*" multiple hidden></div>
-        <div class="ocr-box" id="ocrBox"></div>
-        <div class="img-grid" id="imgGrid"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button class="btn sm" type="button" id="btnVoice"><i class="ic" data-ic="mic"></i> 语音填</button>
+          <button class="btn sm" type="button" id="btnOcr"><i class="ic" data-ic="scan"></i> 识票</button>
+          <button class="more-toggle" type="button" id="btnMoreFields">账户 / 商户 <i class="ic" data-ic="chevron"></i></button>
+        </div>
+        <div class="form-more" id="moreFields">
+          <div class="grid2">
+            <div class="field" id="wrapAccount"><label>支付账户</label><select id="rAccount"></select></div>
+            <div class="field" id="wrapToAccount" style="display:none"><label>转入账户</label><select id="rToAccount"></select></div>
+          </div>
+          <div class="field" style="margin-bottom:0"><label>商户 / 对方</label><input type="text" id="rMerchant" placeholder="如：某某餐厅、高铁票"></div>
+        </div>
       </div>
     </div>
     <div class="modal-foot"><button class="btn" data-close>取消</button><button class="btn primary" id="btnSaveRecord">保存</button></div>
@@ -553,13 +582,9 @@ body.upd .app{padding-top:calc(46px + var(--safe-t))}
     <div class="modal-head"><h3>管理</h3><button class="btn ghost sm" data-close>✕</button></div>
     <div class="tabs" id="manageTabs">
       <button class="tab active" data-tab="cats">分类</button>
-      <button class="tab" data-tab="tags">标签</button>
-      <button class="tab" data-tab="templates">模板</button>
-      <button class="tab" data-tab="recurring">周期记账</button>
-      <button class="tab" data-tab="ledgers">账本</button>
       <button class="tab" data-tab="accounts">账户</button>
+      <button class="tab" data-tab="ledgers">账本</button>
       <button class="tab" data-tab="rules">导入规则</button>
-      <button class="tab" data-tab="members">成员权限</button>
       <button class="tab" data-tab="settings">设置</button>
     </div>
     <div class="modal-body" id="manageContent"></div>
@@ -785,6 +810,47 @@ const state={records:[],categories:[],tags:[],templates:[],recurring:[],imageMet
 let draftImages=[],removedImages=[],selectedTags=new Set(),manageTab='cats',editingRuleId='',ocrText='';
 let listPage=1;const PAGE_SIZE=25; // 明细分页：每页 25 条，避免全量渲染与一次性解码大量缩略图
 const $=id=>document.getElementById(id);
+
+/* ---------- 内置 SVG 图标（不依赖 emoji 与网络字体，三套描边风格可切换） ---------- */
+const ICONS={
+  home:'<path d="M4 10.6 12 4l8 6.6"/><path d="M6.2 9.9V19a1.2 1.2 0 0 0 1.2 1.2h3.1v-5.1h3v5.1h3.1A1.2 1.2 0 0 0 17.8 19V9.9"/>',
+  list:'<rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 10h8M8 14h5"/>',
+  chart:'<path d="M5 19V5"/><path d="M5 19h14"/><path d="M8.8 16.6v-4.4M12.4 16.6V9.4M16 16.6v-2.6"/>',
+  user:'<circle cx="12" cy="8.5" r="3.4"/><path d="M5.5 19.5c.7-3.4 3.2-5.2 6.5-5.2s5.8 1.8 6.5 5.2"/>',
+  plus:'<path d="M12 6v12M6 12h12"/>',
+  pen:'<path d="M4 20h4l9.4-9.4a2 2 0 0 0-2.8-2.8L5.2 17.2 4 20Z"/><path d="M13.6 6.6l3.8 3.8"/>',
+  calendar:'<rect x="4" y="6" width="16" height="14" rx="3"/><path d="M8 4v3M16 4v3M4 11h16"/>',
+  receipt:'<path d="M6.5 3.8h11v16.4l-2.2-1.4-2.1 1.4-2.2-1.4-2.1 1.4-2.4-1.4V3.8Z"/><path d="M9.2 8.2h5.6M9.2 12h3.6"/>',
+  wallet:'<rect x="3.5" y="6.5" width="17" height="12" rx="3"/><path d="M3.5 10.2h17"/><circle cx="16.6" cy="14.2" r="1.2"/>',
+  book:'<rect x="5" y="3.5" width="13" height="17" rx="2.5"/><path d="M9 3.5v17M12.4 8h2.6"/>',
+  target:'<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/>',
+  settings:'<path d="M4 7h8.5M17 7h3M4 17h3M11.5 17h8.5"/><circle cx="15" cy="7" r="2.1"/><circle cx="9" cy="17" r="2.1"/>',
+  download:'<path d="M12 4v10m0 0 3.4-3.4M12 14l-3.4-3.4"/><path d="M5 17.4v1.3A1.3 1.3 0 0 0 6.3 20h11.4a1.3 1.3 0 0 0 1.3-1.3v-1.3"/>',
+  search:'<circle cx="11" cy="11" r="6"/><path d="M15.4 15.4 20 20"/>',
+  trash:'<path d="M5 7h14"/><path d="M9 7V5.2c0-.7.5-1.2 1.2-1.2h3.6c.7 0 1.2.5 1.2 1.2V7"/><path d="M7 7l.8 11.4c.06.9.8 1.6 1.7 1.6h5c.9 0 1.64-.7 1.7-1.6L17 7"/>',
+  transfer:'<path d="M4 8.5h11l-3-3"/><path d="M20 15.5H9l3 3"/>',
+  scan:'<path d="M4 9V6.5A2.5 2.5 0 0 1 6.5 4H9"/><path d="M20 9V6.5A2.5 2.5 0 0 0 17.5 4H15"/><path d="M4 15v2.5A2.5 2.5 0 0 0 6.5 20H9"/><path d="M20 15v2.5A2.5 2.5 0 0 1 17.5 20H15"/>',
+  mic:'<rect x="9" y="3.5" width="6" height="10" rx="3"/><path d="M5.6 11.5a6.4 6.4 0 0 0 12.8 0"/><path d="M12 18v3"/>',
+  clock:'<circle cx="12" cy="12" r="7.5"/><path d="M12 7.8v4.5l2.9 1.7"/>',
+  pie:'<path d="M12 3.8A8.2 8.2 0 1 1 3.8 12H12V3.8Z"/>',
+  coins:'<ellipse cx="12" cy="6.8" rx="6.4" ry="2.9"/><path d="M5.6 6.8v4.6c0 1.6 2.9 2.9 6.4 2.9s6.4-1.3 6.4-2.9V6.8"/><path d="M5.6 11.4v4.6c0 1.6 2.9 2.9 6.4 2.9s6.4-1.3 6.4-2.9v-4.6"/>',
+  filter:'<path d="M4 6h16l-6.2 7.1V19l-3.6-1.9v-4L4 6Z"/>',
+  chevron:'<path d="M9 6l6 6-6 6"/>',
+  check:'<path d="M5 12.5 10 17.5 19 7"/>',
+  image:'<rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 17l4.4-4 3.1 2.6 2.7-2.2 4.8 3.6"/>'
+};
+const ico=(n,extra='')=>`<i class="ic ${extra}" data-ic="${n}"></i>`;
+function paintIcons(root){
+  (root||document).querySelectorAll('[data-ic]').forEach(el=>{
+    const p=ICONS[el.dataset.ic];
+    if(p&&!el.firstElementChild)el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
+  });
+}
+function applyIconStyle(){
+  document.body.dataset.icons=state.settings.iconStyle||'soft';
+  document.querySelectorAll('.style-pick').forEach(b=>b.classList.toggle('on',b.dataset.is===(state.settings.iconStyle||'soft')));
+  paintIcons();
+}
 /* ---- ObjectURL 生命周期管理：避免每次 loadAll 泄漏 ---- */
 const urlCache=new Map(); // key: imageId 或 blob 自身，value: blob url
 function blobUrl(key,blob){
@@ -896,7 +962,7 @@ async function loadAll(){
   state.members=await getAll('members');
   state.debts=await getAll('debts');
   if(!state.ledgers.length){
-    const defs=[{name:'个人账本',type:'personal',color:'#2563eb'},{name:'门店A',type:'store',color:'#059669'},{name:'门店B',type:'store',color:'#d97706'}];
+    const defs=[{name:'个人账本',type:'personal',color:'#2563eb'}];
     for(let i=0;i<defs.length;i++)await put('ledgers',{id:uid(),...defs[i],order:i});
     state.ledgers=await getAll('ledgers');
   }
@@ -1133,38 +1199,29 @@ $('viewer').addEventListener('click',e=>{
 $('lightbox').addEventListener('click',()=>$('lightbox').classList.remove('open'));
 
 /* ---------- 表单 ---------- */
-function renderTagPicker(){
-  $('tagPicker').innerHTML=state.tags.length?state.tags.map(t=>{
-    const on=selectedTags.has(t.id);
-    return `<button type="button" class="tagchip ${on?'on':''}" data-tag="${t.id}" style="${on?`background:${t.color||'#2563eb'};`:''}">${esc(t.name)}</button>`;
-  }).join(''):'<span class="muted" style="font-size:12px">暂无标签，可在「管理 → 标签」添加</span>';
-}
-$('tagPicker').addEventListener('click',e=>{
-  const b=e.target.closest('[data-tag]');if(!b)return;
-  const id=b.dataset.tag;selectedTags.has(id)?selectedTags.delete(id):selectedTags.add(id);renderTagPicker();
-});
+/* 模板 / 标签 / 二级分类 / 生意维度已从界面下线（v2.0 精简），旧数据字段保留以便兼容读取 */
+function renderTemplateBar(){}
+function renderTagPicker(){}
 function fillCatSelects(type){
   const kind=kindOfType(type);
   const tops=topCats(kind);
   $('rCat').innerHTML=(tops.length?tops:[{id:'',name:'（无可分类别）'}]).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
-  $('lblCat').textContent=(TYPES[type]?.label||'')+'分类 *';
-  fillSubSelect();
+  $('lblCat').textContent=(TYPES[type]?.label||'')+'分类';
 }
-function fillSubSelect(){
-  const subs=subsOf($('rCat').value);
-  $('rSubCat').innerHTML='<option value="">（无）</option>'+subs.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
-}
-$('rCat').addEventListener('change',fillSubSelect);
+$('rCat').addEventListener('change',()=>{});
 /* ---- 币种 ---- */
 function fillCurrencies(sel){
-  $('rCurrency').innerHTML=Object.entries(CURRENCIES).map(([k,v])=>`<option value="${k}" ${k===(sel||'CNY')?'selected':''}>${v.sym} ${k} ${v.name}</option>`).join('');
+  $('rCurrency').innerHTML=Object.entries(CURRENCIES).map(([k,v])=>`<option value="${k}" ${k===(sel||'CNY')?'selected':''}>${k}</option>`).join('');
   updateRateHint();
 }
 function updateRateHint(){
   const c=$('rCurrency').value||'CNY',a=parseFloat($('rAmount').value);
+  const old=state.records.find(x=>x.id===($('rId').value||''));
+  const r=(old&&(old.currency||'CNY')===c&&old.rate)?Number(old.rate):rateOf(c);
+  if($('curSym'))$('curSym').textContent=curSym(c);
+  $('rCurrency').style.display=Object.keys(CURRENCIES).length>1?'':'none';
   if(c==='CNY'){$('rateHint').textContent='';return;}
-  const r=rateOf(c);
-  $('rateHint').textContent=`1 ${c} ≈ ¥${r}　本笔折算 ${money(isFinite(a)?a*r:0)}（统计按人民币）`;
+  $('rateHint').textContent=`1 ${c} ≈ ¥${r}　本笔折算 ${money(isFinite(a)?a*r:0)}（按此汇率记入统计）`;
 }
 $('rCurrency').addEventListener('change',updateRateHint);
 $('rAmount').addEventListener('input',updateRateHint);
@@ -1172,45 +1229,19 @@ $('rType').addEventListener('change',()=>{
   fillCatSelects($('rType').value);
   $('wrapToAccount').style.display=$('rType').value==='transfer'?'':'none';
 });
-function renderTemplateBar(){
-  $('templateBar').innerHTML='<span class="muted" style="font-size:12px">模板：</span>'+
-    (state.templates.length?state.templates.map(t=>`<button type="button" class="tpl" data-tpl="${t.id}">${esc(t.name)}</button>`).join(''):'<span class="muted" style="font-size:12px">暂无</span>');
-}
-$('templateBar').addEventListener('click',e=>{
-  const b=e.target.closest('[data-tpl]');if(!b)return;
-  const t=state.templates.find(x=>x.id===b.dataset.tpl);if(!t)return;
-  $('rType').value=t.type||'expense';fillCatSelects($('rType').value);
-  $('rCat').value=t.category||'';fillSubSelect();$('rSubCat').value=t.subCategory||'';
-  $('rAmount').value=t.amount||'';$('rMerchant').value=t.merchant||'';$('rNote').value=t.note||'';
-  fillCurrencies(t.currency||'CNY');updateRateHint();
-  $('rAccount').value=t.account||accounts()[0]||'';
-  $('wrapToAccount').style.display=$('rType').value==='transfer'?'':'none';$('rToAccount').value=t.toAccount||'';
-  selectedTags=new Set(t.tagIds||[]);renderTagPicker();
-  $('rStore').value=t.store||'';$('rProject').value=t.project||'';$('rSupplier').value=t.supplier||'';
-  toast('已套用模板：'+t.name);
-});
-$('btnTplSave').addEventListener('click',async()=>{
-  const name=prompt('模板名称：',$('rMerchant').value||'常用模板');if(!name)return;
-  const t={id:uid(),name:name.trim(),type:$('rType').value,amount:parseFloat($('rAmount').value)||0,currency:$('rCurrency').value||'CNY',category:$('rCat').value,subCategory:$('rSubCat').value,merchant:$('rMerchant').value.trim(),note:$('rNote').value.trim(),account:$('rAccount').value,toAccount:$('rToAccount').value,tagIds:[...selectedTags],store:$('rStore').value.trim(),project:$('rProject').value.trim(),supplier:$('rSupplier').value.trim()};
-  await put('templates',t);await loadAll();renderTemplateBar();toast('模板已保存');
-});
 function openRecord(id){
   $('mRecord').dataset.mode=id?'edit':'new';
-  $('recordTitle').textContent=id?'编辑记账':'新增记账';
+  $('recordTitle').textContent=id?'编辑记账':'记一笔';
   draftImages=[];removedImages=[];ocrText='';$('ocrBox').textContent='';$('ocrBox').classList.remove('show');
-  $('bizFields').style.display=bizMode()?'':'none';
-  renderTemplateBar();renderTagPicker();
   if(id){
     const r=state.records.find(x=>x.id===id);
     $('rId').value=r.id;$('rType').value=r.type||'expense';$('rDate').value=r.date;
     fillCurrencies(r.currency||'CNY');
-    $('rAmount').value=(r.currency&&r.currency!=='CNY')?orgAmountOf(r):(r.amount||'');updateRateHint();
-    fillCatSelects($('rType').value);$('rCat').value=r.category||'';fillSubSelect();$('rSubCat').value=r.subCategory||'';
+    $('rAmount').value=(r.currency&&r.currency!=='CNY')?orgAmountOf(r):(r.amount||'');
+    fillCatSelects($('rType').value);$('rCat').value=r.category||'';
     $('rAccount').value=r.account||accounts()[0]||'';$('rToAccount').value=r.toAccount||'';
     $('rMerchant').value=r.merchant||'';$('rNote').value=r.note||'';
     $('wrapToAccount').style.display=$('rType').value==='transfer'?'':'none';
-    selectedTags=new Set(r.tagIds||[]);renderTagPicker();
-    $('rStore').value=r.store||'';$('rProject').value=r.project||'';$('rSupplier').value=r.supplier||'';
     for(const iid of r.imageIds||[]){
       const im=state.images.find(x=>x.id===iid),meta=state.imageMeta.find(x=>x.id===iid);
       if(im)draftImages.push({id:iid,blob:im.blob,name:meta?.name||'image.jpg',type:meta?.type||im.blob.type,isNew:false});
@@ -1220,23 +1251,33 @@ function openRecord(id){
     fillCurrencies('CNY');
     fillCatSelects('expense');$('rAccount').value=accounts()[0]||'';$('rToAccount').value=accounts()[1]||accounts()[0]||'';
     $('rMerchant').value='';$('rNote').value='';$('wrapToAccount').style.display='none';
-    selectedTags=new Set();renderTagPicker();
-    $('rStore').value='';$('rProject').value='';$('rSupplier').value='';
   }
-  renderDraftImages();openModal('mRecord');
+  // 有内容时自动展开「更多」，避免用户找不到账户/商户
+  const hasMore=!!($('rMerchant').value||$('rType').value==='transfer');
+  $('moreFields').classList.toggle('open',hasMore);
+  $('btnMoreFields').classList.toggle('open',hasMore);
+  updateRateHint();renderDraftImages();openModal('mRecord');
+  $('rAmount').focus?.();
 }
 /* 加号按钮统一由 initShell 绑定到快速记账，避免重复绑定 */
 $('btnSaveRecord').addEventListener('click',async()=>{
   if(!can('add')&&!can('edit')){toast('当前角色无录入权限');return;}
   const date=$('rDate').value,amount=parseFloat($('rAmount').value),type=$('rType').value;
-  const cur=$('rCurrency').value||'CNY',rate=rateOf(cur),amountCny=Math.round(amount*rate*100)/100;
+  const cur=$('rCurrency').value||'CNY';
   if(!date||!isFinite(amount)||amount<=0){toast('请填写日期和有效金额');return;}
   try{
     const id=$('rId').value||uid();
+    const old=state.records.find(x=>x.id===id);
+    // 编辑时若币种未变，沿用原记录的汇率，避免历史金额被今天汇率改写
+    const rate=(old&&(old.currency||'CNY')===cur&&old.rate)?Number(old.rate):rateOf(cur);
+    const amountCny=Math.round(amount*rate*100)/100;
     await deleteImagesIfUnused(removedImages,id);
     for(const im of draftImages) if(im.isNew||!state.images.some(x=>x.id===im.id)){await put('images',{id:im.id,blob:im.blob});await put('imageMeta',{id:im.id,name:im.name,type:im.type,size:im.blob.size,createdAt:Date.now(),thumb:im.thumb||''});revokeKey('draft_'+im.id);}
-    const old=state.records.find(x=>x.id===id);
-    await put('records',{id,ledgerId:activeLedger(),type,date,amount:amountCny,amountOrg:amount,currency:cur,rate,category:$('rCat').value,subCategory:$('rSubCat').value,merchant:$('rMerchant').value.trim(),note:$('rNote').value.trim(),account:$('rAccount').value,toAccount:type==='transfer'?$('rToAccount').value:'',tagIds:[...selectedTags],store:$('rStore').value.trim(),project:$('rProject').value.trim(),supplier:$('rSupplier').value.trim(),imageIds:draftImages.map(x=>x.id),recurringId:old?.recurringId||'',createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()});
+    await put('records',{id,ledgerId:activeLedger(),type,date,amount:amountCny,amountOrg:amount,currency:cur,rate,
+      category:$('rCat').value,subCategory:old?.subCategory||'',merchant:$('rMerchant').value.trim(),note:$('rNote').value.trim(),
+      account:$('rAccount').value,toAccount:type==='transfer'?$('rToAccount').value:'',
+      tagIds:old?.tagIds||[],store:old?.store||'',project:old?.project||'',supplier:old?.supplier||'',
+      imageIds:draftImages.map(x=>x.id),recurringId:old?.recurringId||'',createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()});
     closeModal($('mRecord'));await loadAll();render();haptic();toast('已保存');
   }catch(err){console.error(err);toast('保存失败：'+err.message);}
 });
@@ -1443,7 +1484,6 @@ function renderManage(){
       '<div class="hint" style="padding:12px 0 0">当前角色：<b>'+esc(role())+'</b></div>';
   }else if(manageTab==='settings'){
     body.innerHTML=`<div class="field"><label>支付账户（每行一个，快速添加）</label><textarea id="setAccounts" rows="4">${esc(accounts().join('\n'))}</textarea></div>
-      <div class="field"><label><input type="checkbox" id="setBiz" ${bizMode()?'checked':''} style="width:auto;margin-right:6px"> 启用经营版字段（成本分类、毛利分析）</label></div>
       <div class="field"><label><input type="checkbox" id="setLock" ${state.settings.lockHash?'checked':''} style="width:auto;margin-right:6px"> 启用应用锁（打开需密码）</label></div>
       <div class="field"><label>应用锁密码（4-12 位，留空则不修改）</label><input type="password" id="setPass" inputmode="numeric" placeholder="留空保持原密码"></div>
       <div class="field"><label>报销单标题</label><input type="text" id="setReportTitle" value="${esc(state.settings.reportTitle||'费用报销单')}"></div>
@@ -1549,7 +1589,6 @@ $('btnManageSave').addEventListener('click',async()=>{
       const accs=$('setAccounts').value.split('\n').map(x=>x.trim()).filter(Boolean);
       if(accs.length)for(const a of accs)if(!state.accounts.some(x=>x.name===a))await put('accounts',{id:uid(),name:a,ledgerId:activeLedger(),opening:0});
       await put('settings',{key:'accounts',value:accs});
-      await put('settings',{key:'businessMode',value:$('setBiz').checked});
       await put('settings',{key:'reportTitle',value:$('setReportTitle').value.trim()||'费用报销单'});
       if($('setRates')){
         const rt={};
@@ -1766,7 +1805,7 @@ $('activeLedger').addEventListener('change',async e=>{await put('settings',{key:
 function applyPerms(){
   const r=role();
   $('btnAdd').style.display=can('add')?'':'none';$('fabAdd').style.display=can('add')?'':'none';
-  $('btnImport').style.display=can('import')?'':'none';$('btnRecon').style.display=can('recon')?'':'none';
+  $('btnImport').style.display=can('import')?'':'none';
   $('btnManage').style.display=can('manage')?'':'none';$('btnExport').style.display=can('export')?'':'none';
   document.querySelectorAll('[data-edit],[data-del]').forEach(b=>{b.style.display=can(b.hasAttribute('data-edit')?'edit':'delete')?'':'none';});
 }
@@ -2000,7 +2039,7 @@ function renderRecon(){
       return `<tr><td>${esc(i.date)}</td><td>${esc(i.merchant||i.raw.slice(0,24))}</td><td>${money(i.amount)}</td><td>${badge}</td><td><select data-match="${i.id}"><option value="">— 未匹配 —</option>${opt}</select></td><td><button class="btn ghost sm" data-excl="${i.id}">${i.excluded?'恢复':'排除'}</button><button class="btn ghost sm" data-rmimp="${i.id}">删除</button></td></tr>`;
     }).join('')+'</tbody></table>':'<div class="hint" style="padding:18px">暂无流水，请先导入</div>';
 }
-$('btnRecon').addEventListener('click',()=>{if(!can('recon')){toast('当前角色无对账权限');return;}renderRecon();openModal('mRecon');});
+$('btnRecon')?.addEventListener('click',()=>{if(!can('recon')){toast('当前角色无对账权限');return;}renderRecon();openModal('mRecon');});
 $('reconList').addEventListener('change',async e=>{
   const s=e.target.closest('[data-match]');if(!s)return;
   const imp=state.imports.find(i=>i.id===s.dataset.match);
@@ -2333,8 +2372,8 @@ $('lockInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('btnUnlock').
 })();
 
 /* ---------- 安装（PWA）与在线更新 ---------- */
-const APP_VERSION='1.1.2';            // 发布新版本时与 sw.js 的 SW_VERSION 一起改
-const APP_BUILD='2026-12-16';
+const APP_VERSION='2.0.0';            // v2.0 精简版：界面与图标体系重做
+const APP_BUILD='2026-12-17';
 let swReg=null,updateShown=false,reloading=false,installEvt=null;
 
 function showUpdateBar(){
@@ -2450,8 +2489,8 @@ function switchPage(p){
 }
 
 /* ---- 工具 ---- */
-const CAT_EMOJI={餐饮:'🍚',交通:'🚕',住宿:'🏨',办公用品:'✏️',差旅:'✈️',招待费:'🍷',通讯:'📱',其他:'📦',工资:'💰',奖金:'🎁',投资收益:'📈',其他收入:'💵',早餐:'🥪',午餐:'🍱',晚餐:'🍲',购物:'🛍️',日用:'🧻',娱乐:'🎮',医疗:'💊',教育:'📚',房租:'🏠',水费:'💧',电费:'💡',燃气:'🔥'};
-function catEmoji(name){return CAT_EMOJI[name]||'🧾';}
+const CAT_EMOJI={}; // v2.0 起分类改用「首字方块」图标，不再使用 emoji
+function catEmoji(name){const s=String(name||'').trim();return s?s.slice(0,1):'·';}
 function accEmoji(n){n=String(n||'');if(/现金/.test(n))return'💵';if(/微信/.test(n))return'💚';if(/支付宝/.test(n))return'💙';if(/银|卡|信用/.test(n))return'💳';if(/余额|零钱/.test(n))return'👛';return'🏦';}
 function balanceOf(a){
   const recs=state.records.filter(r=>inLedger(r)&&(r.account===a.name||(r.type==='transfer'&&r.toAccount===a.name)));
@@ -2496,7 +2535,7 @@ function openBudget(){
   $('budgetBody').innerHTML=`<div class="hint" style="padding:0 0 10px">正在设置 <b>${esc(m.replace('-','年'))}月</b> 的预算，其他月份独立计算。</div>
     <div class="field"><label>月度总预算（0 为不限）</label><input type="number" id="bdMonth" min="0" step="0.01" value="${Number(cfg.month)||0}"></div>
     <div class="card-head" style="margin-top:14px"><h2>分类预算（选填）</h2></div>
-    ${cats.map(c=>`<div class="field"><label>${catEmoji(c.name)} ${esc(c.name)}</label><input type="number" min="0" step="0.01" data-bcat="${c.id}" value="${Number((cfg.cats||{})[c.id])||0}"></div>`).join('')}`;
+    ${cats.map(c=>`<div class="field"><label><i class="cdot" style="background:${c.color}"></i>${esc(c.name)}</label><input type="number" min="0" step="0.01" data-bcat="${c.id}" value="${Number((cfg.cats||{})[c.id])||0}"></div>`).join('')}`;
   openModal('mBudget');
 }
 $('btnBudgetSave').addEventListener('click',async()=>{
@@ -2521,9 +2560,10 @@ function renderHome(){
   $('heroIncome').textContent=money(inc);
   $('heroBalance').textContent=money(inc+ref-exp);
   $('heroCount').textContent=recs.length+' 笔';
-  renderBudget();renderHomeAssets();renderHomeRecent(recs);renderHomeCats(recs);
+  renderBudget();renderHomeRecent(recs);renderHomeCats(recs);
 }
 function renderHomeAssets(){
+  if(!$('homeAssets'))return; // v2.0 起首页不再展示资产卡，账户汇总统一在「我的 → 资产账户」
   const list=accountsForLedger().slice(0,4);
   const total=list.reduce((s,a)=>s+balanceOf(a),0);
   $('homeAssetTotal').textContent=money(total);
@@ -2552,7 +2592,7 @@ function renderHomeCats(recs){
   const arr=Object.entries(map).sort((a,b)=>b[1]-a[1]).slice(0,5),total=arr.reduce((s,x)=>s+x[1],0);
   $('homeCatStats').innerHTML=arr.length?arr.map(([n,v])=>{
     const c=state.categories.find(x=>x.name===n)||{color:'#F7B731'},pct=total?v/total*100:0;
-    return `<div class="bar-row"><span class="bar-name">${catEmoji(n)} ${esc(n)}</span><span class="bar-track"><i style="width:${pct}%;background:${c.color}"></i></span><span class="bar-val">${money(v)}</span></div>`;
+    return `<div class="bar-row"><span class="bar-name"><i class="cdot" style="background:${c.color}"></i>${esc(n)}</span><span class="bar-track"><i style="width:${pct}%;background:${c.color}"></i></span><span class="bar-val">${money(v)}</span></div>`;
   }).join(''):'<div class="tip" style="padding:10px 0">暂无支出数据</div>';
 }
 
@@ -2661,9 +2701,8 @@ function initShell(){
   $('fabAdd').addEventListener('click',openQuick);
   $('qCalendar').addEventListener('click',()=>switchPage('list'));
   $('qReport').addEventListener('click',()=>switchPage('report'));
-  $('qExport').addEventListener('click',()=>$('btnExport').click());
+  $('qBudget').addEventListener('click',openBudget);
   $('toList').addEventListener('click',()=>switchPage('list'));
-  $('toAssets').addEventListener('click',()=>switchPage('mine'));
   $('toPie').addEventListener('click',()=>switchPage('report'));
   $('btnCalToggle').addEventListener('click',()=>{
     const c=$('calendarCard');c.style.display=c.style.display==='none'?'':'none';
@@ -2680,6 +2719,16 @@ function initShell(){
     const b=e.target.closest('[data-t]');if(!b)return;
     state.settings.theme=b.dataset.t;await put('settings',{key:'theme',value:b.dataset.t});applyTheme();haptic();toast('主题已切换');
   });
+  $('iconStyleRow').addEventListener('click',async e=>{
+    const b=e.target.closest('[data-is]');if(!b)return;
+    state.settings.iconStyle=b.dataset.is;await put('settings',{key:'iconStyle',value:b.dataset.is});applyIconStyle();haptic();toast('图标风格已切换');
+  });
+  $('btnMoreFields').addEventListener('click',()=>{
+    const open=$('moreFields').classList.toggle('open');
+    $('btnMoreFields').classList.toggle('open',open);
+    if(open)$('rAccount').focus?.();
+  });
+  paintIcons();applyIconStyle();
   $('homeRecent').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openRecord(b.dataset.open);});
   document.querySelectorAll('.type-tabs [data-qtype]').forEach(b=>b.addEventListener('click',()=>{}));
 }
