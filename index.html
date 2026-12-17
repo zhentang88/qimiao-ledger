@@ -2744,8 +2744,8 @@ document.querySelectorAll('[data-help]').forEach(b=>b.addEventListener('click',(
     // 安装与更新：状态展示 + SW 注册 + 更新提示
     renderInstallCard();
     if(isHttp&&'serviceWorker' in navigator)registerSW();
-    // 首次使用引导：只有没看过、没解锁、也不是深链进来时才弹
-    if(!state.settings.onboarded&&!state.settings.lockHash&&!location.hash){guideIdx=0;paintGuide();openModal('mGuide');}
+    // 首次使用引导：只有空账本、没看过、没解锁、也不是深链进来时才弹
+    if(!state.records.length&&!state.settings.onboarded&&!state.settings.lockHash&&!location.hash){guideIdx=0;paintGuide();openModal('mGuide');}
   }catch(err){console.error(err);toast('初始化失败：'+err.message);}
 })();
 
