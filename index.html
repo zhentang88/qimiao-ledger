@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  奇妙记账 · 收支 / 票据 / 报销（单文件离线应用）
+  一笔记 · 收支 / 票据 / 报销（单文件离线应用）
   版本：v1.1.0（2026-12-16）
 
   【代码地图】
@@ -31,7 +31,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="format-detection" content="telephone=no">
-<title>奇妙记账 · 收支与报销</title>
+<title>一笔记 · 收支与报销</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -68,7 +68,7 @@ button{cursor:pointer}
 /* 顶部 */
 .appbar{position:sticky;top:0;z-index:20;background:var(--card);padding:calc(10px + var(--safe-t)) 16px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:-.3px}
-.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--primary-2),var(--primary));display:grid;place-items:center;color:#fff;font-size:19px;box-shadow:0 4px 12px rgba(247,183,49,.35)}
+.logo{width:34px;height:34px;border-radius:11px;background:#26251F;display:grid;place-items:center;color:#F5C542;font-size:20px;font-weight:900;box-shadow:0 4px 12px rgba(38,37,31,.18)}
 .brand small{display:block;font-size:10px;font-weight:600;color:var(--muted);letter-spacing:0}
 .appbar .spacer{flex:1}
 .ledger-pick{max-width:132px;border:1px solid var(--line);background:var(--primary-soft);color:var(--text);border-radius:999px;padding:7px 10px;font-size:12px;font-weight:700;outline:none}
@@ -307,7 +307,7 @@ body.upd .app{padding-top:calc(46px + var(--safe-t))}
 <div class="app">
 
 <div class="appbar">
-  <div class="brand"><div class="logo">🐱</div><div>奇妙记账<small>收支 · 票据 · 报销</small></div></div>
+  <div class="brand"><div class="logo">一</div><div>一笔记<small>收支 · 票据 · 报销</small></div></div>
   <div class="spacer"></div>
   <select id="activeLedger" class="ledger-pick" title="切换账本"></select>
   <button class="icon-btn" id="btnStats" title="统计报表">📊</button>
@@ -425,7 +425,7 @@ body.upd .app{padding-top:calc(46px + var(--safe-t))}
 <section class="page" id="pageMine">
   <div class="card" style="margin-top:0;display:flex;align-items:center;gap:12px">
     <div class="logo" style="width:46px;height:46px;font-size:24px">🐱</div>
-    <div><b style="font-size:15px">奇妙记账</b><div class="tip">收支 · 票据 · 报销 · 对账</div></div>
+    <div><b style="font-size:15px">一笔记</b><div class="tip">收支 · 票据 · 报销 · 对账</div></div>
   </div>
   <div class="card" id="installCard">
     <div class="card-head"><h2>📲 安装与更新</h2></div>
@@ -2156,7 +2156,7 @@ function reportImage(recs){
     c.strokeStyle='#F1E7D8';c.beginPath();c.moveTo(pad,y+lh-5);c.lineTo(W-pad,y+lh-5);c.stroke();
   });
   c.fillStyle='#9B9082';c.font='12px sans-serif';
-  c.fillText('奇妙记账 · 数据仅存本机',pad,H-24);
+  c.fillText('一笔记 · 数据仅存本机',pad,H-24);
   return cv;
 }
 $('btnStatsPDF').addEventListener('click',async()=>{
@@ -2333,7 +2333,7 @@ $('lockInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('btnUnlock').
 })();
 
 /* ---------- 安装（PWA）与在线更新 ---------- */
-const APP_VERSION='1.1.1';            // 发布新版本时与 sw.js 的 SW_VERSION 一起改
+const APP_VERSION='1.1.2';            // 发布新版本时与 sw.js 的 SW_VERSION 一起改
 const APP_BUILD='2026-12-16';
 let swReg=null,updateShown=false,reloading=false,installEvt=null;
 
@@ -2426,7 +2426,7 @@ async function renderInstallCard(){
   ver.textContent='版本 v'+APP_VERSION+' · 构建 '+APP_BUILD+(updateShown?' · 有新版本待更新':'');
 }
 
-/* ================= 奇妙记账 / iCost 风格扩展 ================= */
+/* ================= 一笔记 / iCost 风格扩展 ================= */
 
 /* ---- 主题 ---- */
 function applyTheme(){

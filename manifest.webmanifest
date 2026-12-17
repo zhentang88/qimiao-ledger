@@ -1,7 +1,7 @@
 {
-  "name": "奇妙记账 · 收支与报销",
-  "short_name": "奇妙记账",
-  "description": "鸿蒙手机可用的离线记账应用，支持票据、分类、报销导出、借贷与信用卡提醒",
+  "name": "一笔记 · 收支与报销",
+  "short_name": "一笔记",
+  "description": "鸿蒙手机可用的极简离线记账应用，支持票据、分类、报销导出、借贷与信用卡提醒",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
